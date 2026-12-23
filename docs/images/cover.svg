@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 270" width="1200" height="270" role="img" aria-label="RealEstate Analytics — экспресс-оценка квартир">
+<defs>
+<linearGradient id="sky"><stop stop-color="#0b2130"/><stop offset="1" stop-color="#124747"/></linearGradient>
+<pattern id="win" width="33" height="32" patternUnits="userSpaceOnUse"><path d="M5 5h17v18H5z" fill="#87e0c3" opacity=".34"/></pattern>
+<pattern id="bal" width="44" height="29" patternUnits="userSpaceOnUse"><path d="M3 5h34v16H3z" fill="#0c343e"/><path d="M0 21h41" stroke="#90eed1" stroke-width="2"/></pattern>
+</defs>
+<rect width="1200" height="270" rx="18" fill="url(#sky)"/>
+<circle cx="985" cy="135" r="105" fill="#a2f1cd"/>
+<path fill="#185955" d="M694 270V154l107-39v155m264 0V104l91-22v188"/>
+<path fill="#103344" d="M786 270V77l134-42v235m0 0V35l67 46v189"/>
+<path fill="url(#win)" d="M790 270V83l125-38v225"/>
+<path fill="#1e6b62" d="M920 35l67 46v189h-67z"/>
+<path fill="#0c2635" d="M935 270V149l123-54 74 34v141"/>
+<path fill="url(#bal)" d="M942 270V154l116-49v165"/>
+<path fill="#ffce96" d="M830 133h17v18h-17zm33 64h17v18h-17zm132-48h27v15h-27z"/>
+<g font-family="Arial, sans-serif"><text x="55" y="70" font-size="17" font-weight="bold" letter-spacing="3.5" fill="#96ebcc">ЮФУ   /   КТбо3-11</text>
+<text x="51" y="153" font-size="67" font-weight="bold" fill="#faf8ef">RealEstate <tspan fill="#96ebcc">Analytics</tspan></text>
+<text x="55" y="211" font-size="25" fill="#e0efed">Экспресс-оценка квартир на вторичном рынке</text></g></svg>

@@ -7,7 +7,7 @@ def floor_category(p):
 def similarity(target, analog):
     area = max(0, 1-abs(target['total_area']-analog['total_area'])/(.35*target['total_area']))
     rooms = abs(target['rooms']-analog['rooms'])
-    return .5*area + .25*(1 if target['district']==analog['district'] else .4) + .15*(1 if rooms==0 else .5 if rooms==1 else 0) + .1*(1 if floor_category(target)==floor_category(analog) else .6)
+    return .5*area + .25*(1 if target['district']=='Не указан' or target['district']==analog['district'] else .4) + .15*(1 if rooms==0 else .5 if rooms==1 else 0) + .1*(1 if floor_category(target)==floor_category(analog) else .6)
 
 def select_comparables(target, records, rules):
     diagnostics = []
@@ -17,7 +17,8 @@ def select_comparables(target, records, rules):
         dt = date.fromisoformat(str(p['listing_date'])[:10])
         reason = None
         if p['status'] != 'active': reason = 'Неактивное объявление'
-        elif not cutoff <= dt <= date.today(): reason = 'Неактуальная дата'
+        elif rules.get('snapshot') and p['rooms']==0: reason = 'Студия'
+        elif not rules.get('snapshot') and not cutoff <= dt <= date.today(): reason = 'Неактуальная дата'
         elif p['total_area'] <= 0 or p['price_rub'] <= 0 or not 1 <= p['floor'] <= p['floors_total']: reason = 'Некорректные параметры'
         elif p['city'] != target['city']: reason = 'Другой город'
         if reason:
@@ -26,7 +27,7 @@ def select_comparables(target, records, rules):
             eligible.append(p)
     warnings = []
     for stage, tolerance in enumerate(rules['area_tolerances']):
-        chosen = [p for p in eligible if abs(p['total_area']-target['total_area'])/target['total_area'] <= tolerance and abs(p['rooms']-target['rooms']) <= (1 if stage==2 else 0) and (stage>0 or p['district']==target['district'])]
+        chosen = [p for p in eligible if abs(p['total_area']-target['total_area'])/target['total_area'] <= tolerance and abs(p['rooms']-target['rooms']) <= (1 if stage==2 else 0) and (stage>0 or target['district']=='Не указан' or p['district']==target['district'])]
         if len(chosen)>=5:
             values = [p['price_rub']/p['total_area'] for p in chosen]
             q1, _, q3 = quantiles(values, n=4, method='inclusive')

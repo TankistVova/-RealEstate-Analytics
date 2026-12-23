@@ -1,0 +1,17 @@
+services:
+  backend:
+    environment:
+      REALTY_SAMPLE: "1"
+    volumes:
+      - ./sample-data/apartments_600.csv:/demo/apartments_600.csv:ro
+    command:
+      - sh
+      - -ec
+      - |
+        alembic upgrade head
+        python -m app.scripts.bootstrap
+        python -m app.scripts.snapshot < /demo/apartments_600.csv
+        exec uvicorn app.main:app --host 0.0.0.0 --port 8000
+  frontend:
+    environment:
+      VITE_SAMPLE: "1"

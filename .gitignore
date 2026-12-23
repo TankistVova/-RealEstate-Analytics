@@ -16,3 +16,8 @@ dist/
 .npm-cache/
 tmp/
 *.tsbuildinfo
+
+# Local catalog and screenshots
+sample-data/apartments_600.csv
+backend/app/services/locations.json
+docs/images/*.png

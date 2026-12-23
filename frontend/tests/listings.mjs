@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict'
+import {parseListing,compare} from '../src/listings.ts'
+const a=parseListing('2-к. квартира, 55 м², 5/9 эт.\n6 600 000 ₽\n120 000 ₽/м² https://www.avito.ru/example')
+const b=parseListing('2-комн. квартира, 50,5 м², 4/9 этаж\n6,06 млн ₽ https://rostov.cian.ru/sale/flat/123/')
+const c=parseListing('2-к квартира 60 м2 2/5 эт. 7 500 000 руб.')
+assert.equal(a.source,'Авито')
+assert.equal(b.source,'Циан')
+assert.equal(b.price,'6060000')
+assert.equal(a.floor,'5')
+assert.equal(compare([a,b,c,a],55,2).median,120000)
+assert.equal(compare([a,b,c,a],55,2).n,3)
+assert.equal(compare([a,b,c],55,1).median,null)
+assert.equal(parseListing('6 600 000 ₽ 5 500 000 ₽').price,'')
+assert.equal(parseListing('120 000 ₽/м²').price,'')
+console.log('OK')

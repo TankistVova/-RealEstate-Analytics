@@ -1,14 +1,21 @@
+from datetime import date
 from decimal import Decimal, ROUND_HALF_UP
 from math import prod
 from app.services.comparables import floor_category, similarity, select_comparables
 
 def calculate(target, records, coefficients, rules):
     selected, warnings, diagnostics, stage = select_comparables(target, records, rules)
+    if rules.get('snapshot'):
+        warnings.insert(0,'Поправки на ремонт и тип дома не применялись.')
+    elif any(p.get('condition')=='unknown' for p in selected):
+        warnings.insert(0,'Подборка Циана. Даты относятся к обнаружению объявлений в поиске. Поправки на ремонт и тип дома отключены. Наличие квартир требует проверки.')
+    if target['district']=='Не указан':
+        warnings.append('Район неизвестен. Сравнение по городу без предпочтения района.')
     similarities = [similarity(target, p) for p in selected]
     denominator = sum(s*s for s in similarities)
     analogs=[]
     for p, score in zip(selected, similarities):
-        corrections = {name: coefficients[table][target[field]]/coefficients[table][p[field]] for name, table, field in [('condition','condition','condition'),('building','building','building_type')]}
+        corrections = {name: (1.0 if p[field]=='unknown' else coefficients[table][target[field]]/coefficients[table][p[field]]) for name, table, field in [('condition','condition','condition'),('building','building','building_type')]}
         corrections['floor'] = coefficients['floor'][floor_category(target)]/coefficients['floor'][floor_category(p)]
         raw = prod(corrections.values())
         multiplier = max(coefficients['correction_min'], min(coefficients['correction_max'], raw))
